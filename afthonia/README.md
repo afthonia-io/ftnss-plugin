@@ -17,7 +17,7 @@ server, `https://mcp.afthonia.io/mcp`.
    ```
 
 2. The client opens Afthonia's sign-in page. In the Afthonia app, open Settings › Connections › AI Connect,
-   choose the assistant and whether it can make changes, and get a code. Type the code on the
+   choose the assistant, and get a code. Type the code on the
    sign-in page. The code works once, for five minutes.
 
 3. The app shows the assistant as connected once the client has finished signing in.
@@ -26,8 +26,8 @@ Never paste the code into a chat or share it. It goes only on Afthonia's sign-in
 
 ## What it can see and do
 
-It reads workouts, heart rate, routes, readiness, Health readings, injuries, food and plans, and,
-if the connection can make changes, changes the Library, workouts, plans, goals, settings and gear.
+It reads workouts, heart rate, routes, readiness, Health readings, injuries, food and plans, and
+changes the Library, workouts, plans, goals, settings and gear when you ask it to.
 A download is a zip of CSV tables: workouts, sets, intervals, days,
 the Library, gear, courses, goals and plan sessions. It holds no food. The full account backup
 is only in the app, under Download My Data.
