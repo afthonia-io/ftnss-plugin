@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "ftnss": {
+    "afthonia": {
       "type": "http",
       "url": "https://mcp.afthonia.io/mcp"
     }

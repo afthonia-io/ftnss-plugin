@@ -4,8 +4,8 @@
   "description": "Afthonia's plugins",
   "plugins": [
     {
-      "name": "ftnss",
-      "source": "./ftnss"
+      "name": "afthonia",
+      "source": "./afthonia"
     }
   ]
 }

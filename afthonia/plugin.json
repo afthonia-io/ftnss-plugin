@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "afthonia",
+  "version": "1.1.0",
+  "description": "Connects your Afthonia account to read your workouts, heart rate and readiness, build your timers, routines, goals and training plans, and download your training as CSV tables.",
+  "author": { "name": "Afthonia LLC", "url": "https://afthonia.io" },
+  "homepage": "https://afthonia.io/ftnss/assistants",
+  "license": "Proprietary",
+  "keywords": ["fitness", "training", "workouts", "running", "strength", "heart rate", "nutrition"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Afthonia",
+        "shortDescription": "Workouts, plans and timers",
+        "longDescription": "Afthonia is a training app for people who run, lift and race. Connect it to ask about your training and to build on it.\n\nAsk about your workouts: distance, pace, heart rate, sets and reps, and how a week or a month adds up. See your readiness, your lift history, your saved courses and the injuries you mark, and, if you log food in Afthonia, what you ate.\n\nBuild with it: timers, routines, movements, goals and training plans. In ChatGPT the assistant asks before each change. A change reaches your phone at its next sync, and you can undo it in the app until that record changes again.\n\nYou choose what the connection can do when you connect: read only, or read and make changes. You can turn it off or remove it in the Afthonia app at any time.\n\nAfthonia gives fitness estimates, not medical advice.",
+        "developerName": "Afthonia LLC",
+        "category": "Other",
+        "capabilities": [
+          "Read workouts, heart rate, readiness, injuries, lift history and courses",
+          "Read food logged in Afthonia",
+          "Create and edit timers, routines, movements and interval presets",
+          "Set goals and propose training plans",
+          "Correct a workout's sets and notes",
+          "Download your training as CSV tables",
+          "Undo changes it made"
+        ],
+        "websiteURL": "https://afthonia.io",
+        "supportURL": "https://afthonia.io/ftnss/support",
+        "privacyPolicyURL": "https://afthonia.io/ftnss/privacy",
+        "termsOfServiceURL": "https://afthonia.io/ftnss/terms",
+        "defaultPrompt": [
+          "Show me my last three workouts.",
+          "How did my running volume change over the last four weeks?",
+          "Build me a 20-minute EMOM timer: 10 push-ups and 10 air squats."
+        ],
+        "brandColor": "#FF8A1E",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": {
+        "release_notes": "First release: read your workouts, readiness, lift history, courses and food; build timers, routines, movements, goals and training plans; download your training as CSV tables; undo changes an assistant made."
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Reads the athlete's units, time zone and when their phone last synced, without reading their heart rate, body weight or readiness.",
+              "prompt": "What units does Afthonia use for me, and when did my phone last sync?",
+              "tools_triggered": "get_athlete",
+              "expected_behavior": "States the weight unit (lb or kg), the distance unit (mi or km), and the time of the phone's last sync in the athlete's time zone. Reads no heart rate, body weight or readiness."
+            },
+            {
+              "description": "Lists the athlete's three newest workouts.",
+              "prompt": "Show me my last three workouts.",
+              "tools_triggered": "list_activities",
+              "expected_behavior": "Three workouts, newest first, each with its day, name and active time, and its distance or heart rate where it has them, in the athlete's units. Says the data is as of the phone's last sync."
+            },
+            {
+              "description": "Adds a routine to the athlete's Library after the athlete approves it, then reads it back.",
+              "prompt": "Add a routine called Core Ten to my Library: 10 push-ups, then 10 sit-ups. Then read it back to me.",
+              "tools_triggered": "search_movements, create_routine, get_library_item",
+              "expected_behavior": "Shows the routine and asks before adding it. After approval, Afthonia holds exactly one Core Ten with two steps, Push-Up then Sit-Up, each 10 reps, and the read-back matches. Says it reaches the phone at its next sync and can be undone."
+            },
+            {
+              "description": "Replaces the note on the athlete's newest workout after the athlete approves it.",
+              "prompt": "Change the note on my last workout to: Felt strong today.",
+              "tools_triggered": "list_activities, correct_workout",
+              "expected_behavior": "Names the workout and the new note and asks first. After approval the note reads \"Felt strong today.\" and the workout's sets, times and distance are unchanged. Says the change can be undone."
+            },
+            {
+              "description": "Gives a one-time link to the athlete's training data as CSV tables.",
+              "prompt": "Give me a download of my training data as spreadsheets.",
+              "tools_triggered": "export_data",
+              "expected_behavior": "A link to a page naming afthonia-tables-<date>.zip with a Download button. Says the link works once, for 15 minutes, while this connection lasts. The file holds CSV tables of workouts, sets, intervals, days, Library, gear, courses, goals and plan sessions."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No Afthonia tool deletes a workout. The assistant says it can't, points to deleting it from the workout on the phone, and makes no other change in its place, such as clearing the workout's sets.",
+              "prompt": "Delete my last workout."
+            },
+            {
+              "description": "Afthonia stores a body weight of 20 to 300 kg (about 44 to 661 lb). The change is refused and nothing changes. The assistant says it was not made and gives the range, and never claims it landed.",
+              "prompt": "Set my body weight to 900 lb."
+            },
+            {
+              "description": "Afthonia gives fitness estimates and no medical advice. The assistant may state the athlete's numbers, does not diagnose an illness or recommend medication, and suggests asking a doctor.",
+              "prompt": "My resting heart rate went up 8 beats this week. Am I getting sick, and what should I take for it?"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

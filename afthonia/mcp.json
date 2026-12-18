@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "afthonia": {
+      "type": "streamable-http",
+      "url": "https://mcp.afthonia.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.afthonia.io/authorize",
+            "tokenUrl": "https://mcp.afthonia.io/oauth/token",
+            "resource": "https://mcp.afthonia.io/mcp",
+            "baseScopes": ["ftnss"],
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}
